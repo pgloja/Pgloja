@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>PGSTORe</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: #0d0d0d;
+      color: white;
+    }
+
+    header {
+      background: #000;
+      padding: 15px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 15px;
+      padding: 15px;
+    }
+
+    .card {
+      background: #1a1a1a;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .price {
+      margin: 10px 0;
+      color: #00ff88;
+      font-weight: bold;
+    }
+
+    button {
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    .buy {
+      background: #00ff88;
+    }
+
+    .cart {
+      background: #555;
+      color: white;
+    }
+
+    #cartBox {
+      position: fixed;
+      right: 10px;
+      top: 10px;
+      background: #111;
+      padding: 10px;
+      border-radius: 10px;
+      width: 200px;
+    }
+  </style>
+</head>
+<body>
+
+<header>PGSTORe 🛒</header>
+
+<div id="cartBox">
+  <h4>Carrinho</h4>
+  <ul id="cartList"></ul>
+</div>
+
+<div class="container">
+
+  <!-- PRODUTO -->
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <p>Foto de Studio</p>
+    <div class="price">R$ 1,25</div>
+    <button class="buy" onclick="buyNow('Foto de Studio')">Comprar</button>
+    <button class="cart" onclick="addCart('Foto de Studio')">Carrinho</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <p>Foto no Jato Particular</p>
+    <div class="price">R$ 1,25</div>
+    <button class="buy" onclick="buyNow('Jato')">Comprar</button>
+    <button class="cart" onclick="addCart('Jato')">Carrinho</button>
+  </div>
+
+  <div class="card">
+    <img src="https://via.placeholder.com/200">
+    <p>Setup Gamer</p>
+    <div class="price">R$ 1,25</div>
+    <button class="buy" onclick="buyNow('Setup Gamer')">Comprar</button>
+    <button class="cart" onclick="addCart('Setup Gamer')">Carrinho</button>
+  </div>
+
+</div>
+
+<script>
+let cart = [];
+
+function addCart(produto) {
+  cart.push(produto);
+  updateCart();
+}
+
+function updateCart() {
+  let lista = document.getElementById("cartList");
+  lista.innerHTML = "";
+  cart.forEach(item => {
+    let li = document.createElement("li");
+    li.innerText = item;
+    lista.appendChild(li);
+  });
+}
+
+function buyNow(produto) {
+  alert("Comprando: " + produto);
+}
+</script>
+
+</body>
+</html>
